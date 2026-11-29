@@ -2,6 +2,11 @@
 
 **Built by [Blvkware](https://blvkware.dev)**
 
+<p align="center">
+  <img src="docs/demo.svg" alt="pkgguard blocks react-codeshift (an LLM-invented npm name) and huggingface-cli (no such PyPI package) while allowing react and requests" width="860">
+  <br><sub>Real output against the live npm and PyPI registries. Re-record with <code>scripts/make_demo_svg.py</code>.</sub>
+</p>
+
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![CI](https://github.com/rxslice/pkgguard-API/actions/workflows/ci.yml/badge.svg)](https://github.com/rxslice/pkgguard-API/actions/workflows/ci.yml)
