@@ -291,6 +291,20 @@ pip install blvkware-pkgguard
 pkgguard-mcp
 ```
 
+Or add it to any MCP client (Claude Desktop, Claude Code, Cursor) with `uvx`:
+
+```json
+{
+  "mcpServers": {
+    "pkgguard": { "command": "uvx", "args": ["blvkware-pkgguard"] }
+  }
+}
+```
+
+Listed in the official MCP Registry as `io.github.rxslice/pkgguard`.
+
+<!-- mcp-name: io.github.rxslice/pkgguard -->
+
 The server exposes a single tool: `authorize_install_command`. It accepts a
 `command`, optional `allow_review`, and optional `new_package_policy`, and
 returns `decision`, `safe_to_execute`, `ecosystem`, `packages`, and the

@@ -27,3 +27,33 @@ jobs:
       - run: python -m pip install --upgrade build
       - run: python -m build
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  mcp-registry:
+    # Lists the released version in the official MCP Registry. GitHub OIDC proves
+    # ownership of the io.github.rxslice namespace, so no secret is needed.
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check server.json matches the package version
+        run: |
+          v=$(python3 -c "import re;print(re.search(r'__version__ = \"(.+)\"', open('pkgguard/__init__.py').read()).group(1))")
+          python3 -c "import json,sys;d=json.load(open('server.json'));assert d['version']==d['packages'][0]['version']=='$v', 'server.json version != $v'"
+      - name: Wait for PyPI to serve the release
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('server.json'))['version'])")
+          for i in $(seq 1 30); do
+            curl -fsS "https://pypi.org/pypi/blvkware-pkgguard/$v/json" >/dev/null && exit 0
+            sleep 10
+          done
+          echo "PyPI never served $v"; exit 1
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Publish to the MCP Registry
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

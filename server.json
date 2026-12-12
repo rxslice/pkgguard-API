@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rxslice/pkgguard",
+  "title": "pkgguard",
+  "description": "Blocks hallucinated and slopsquatted npm, PyPI and crates.io packages before an agent installs them.",
+  "version": "0.1.5",
+  "websiteUrl": "https://blvkware.dev",
+  "repository": {
+    "url": "https://github.com/rxslice/pkgguard-API",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "blvkware-pkgguard",
+      "version": "0.1.5",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

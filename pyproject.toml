@@ -38,6 +38,7 @@ dev = ["pytest>=8.0", "httpx"]
 [project.scripts]
 pkgguard = "pkgguard.cli:main"
 pkgguard-mcp = "pkgguard.mcp_server:main"
+blvkware-pkgguard = "pkgguard.mcp_server:main"
 pkgguard-gate = "pkgguard.toolgate:main"
 pkgguard-npm = "pkgguard.toolgate:main_npm"
 pkgguard-yarn = "pkgguard.toolgate:main_yarn"
