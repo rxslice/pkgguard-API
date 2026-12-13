@@ -360,6 +360,28 @@ The action fails the job for `BLOCK` and `REVIEW` by default and publishes
   run: pkgguard scan-manifest package.json
 ```
 
+### Hosted HALLUX check (no install)
+
+The `hallux` action sends your manifests to the hosted [HALLUX](https://blvkware.dev/hallux/)
+API instead of running pkgguard locally. HALLUX adds the live phantom ledger: package names
+that AI models are observed inventing, and names that were registered after models started
+inventing them. It auto-detects `package.json`, `requirements*.txt`, `pyproject.toml`,
+`Pipfile`, `Cargo.toml`, `go.mod`, `Gemfile`, `composer.json`, `pubspec.yaml`, `mix.exs` and
+`Dockerfile`, annotates the pull request, writes a job summary, and fails only on packages
+that do not exist, phantoms and squats.
+
+```yaml
+- uses: actions/checkout@v4
+- uses: rxslice/pkgguard-API/.github/actions/hallux@main
+  with:
+    api-key: ${{ secrets.HALLUX_KEY }}   # optional: 500 free identifiers a day without one
+    # fail-on: review                    # also fail on risky or unmatched-version findings
+```
+
+To put the same check in front of a coding agent's installs (Claude Code, Cursor,
+Cloudflare Agents SDK), see [`integrations/hallux-guard`](integrations/hallux-guard/) and
+<https://guard.blvkware.dev/>.
+
 ### CI adoption
 
 The lowest-friction adoption path is a manifest scan. It requires no agent

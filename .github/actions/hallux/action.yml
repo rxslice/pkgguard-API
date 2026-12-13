@@ -1,0 +1,50 @@
+name: HALLUX dependency check
+description: Fail a build when a manifest names a package that does not exist or was squatted after AI models invented it (hosted HALLUX API).
+author: BlvkWare
+branding:
+  icon: shield
+  color: green
+inputs:
+  manifests:
+    description: >-
+      Space-separated manifest paths. Default: every supported manifest found at the repository root
+      (package.json, requirements*.txt, pyproject.toml, Pipfile, Cargo.toml, go.mod, Gemfile,
+      composer.json, pubspec.yaml, mix.exs, Dockerfile).
+    required: false
+    default: ""
+  api-key:
+    description: HALLUX key (bk_live_...). Optional; without one the free allowance of 500 identifiers a day per runner address applies.
+    required: false
+    default: ""
+  fail-on:
+    description: "block (default): fail only on packages that do not exist, are phantoms or squats. review: also fail on risky or unmatched-version findings."
+    required: false
+    default: block
+  endpoint:
+    description: HALLUX base URL
+    required: false
+    default: https://api.blvkware.dev
+outputs:
+  blocked:
+    description: Number of blocked packages
+    value: ${{ steps.check.outputs.blocked }}
+  review:
+    description: Number of packages flagged for review
+    value: ${{ steps.check.outputs.review }}
+  checked:
+    description: Number of packages checked
+    value: ${{ steps.check.outputs.checked }}
+runs:
+  using: composite
+  steps:
+    - name: Check dependencies with HALLUX
+      id: check
+      shell: bash
+      env:
+        HALLUX_MANIFESTS: ${{ inputs.manifests }}
+        HALLUX_KEY: ${{ inputs.api-key }}
+        HALLUX_FAIL_ON: ${{ inputs.fail-on }}
+        HALLUX_ENDPOINT: ${{ inputs.endpoint }}
+      run: |
+        PY=$(command -v python3 || command -v python)
+        "$PY" "$GITHUB_ACTION_PATH/hallux_check.py"

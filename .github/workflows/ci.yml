@@ -53,3 +53,34 @@ jobs:
           test "${{ steps.ordinary.outputs.safe-to-execute }}" = "true"
           test "${{ steps.squat.outputs.decision }}" = "BLOCK"
           test "${{ steps.squat.outputs.safe-to-execute }}" = "false"
+
+  hallux-action-as-external-caller:
+    # Runs the hosted HALLUX check the way another repository uses it.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: pkgguard-src
+      - name: A clean project
+        run: |
+          mkdir clean && cd clean
+          printf '{"dependencies":{"express":"^4.19.0"}}\n' > package.json
+          printf 'requests>=2.31\n' > requirements.txt
+      - name: Check the clean project
+        id: clean
+        working-directory: clean
+        run: python3 ../pkgguard-src/.github/actions/hallux/hallux_check.py
+      - name: A project with an AI-invented dependency
+        run: |
+          mkdir poisoned && cd poisoned
+          printf 'requests\nhuggingface-cli\n' > requirements.txt
+      - name: Check the poisoned project
+        id: poisoned
+        continue-on-error: true
+        uses: ./pkgguard-src/.github/actions/hallux
+        with:
+          manifests: poisoned/requirements.txt
+      - name: Check both outcomes
+        run: |
+          test "${{ steps.poisoned.outcome }}" = "failure"
+          test "${{ steps.poisoned.outputs.blocked }}" = "1"
