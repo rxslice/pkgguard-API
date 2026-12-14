@@ -10,6 +10,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![rxslice/pkgguard-API MCP server](https://glama.ai/mcp/servers/rxslice/pkgguard-API/badges/score.svg)](https://glama.ai/mcp/servers/rxslice/pkgguard-API)
+[![pkgguard MCP on mcprush](https://mcprush.com/badge/rxslice-pkgguard-mcp/score.svg)](https://mcprush.com/to/rxslice-pkgguard-mcp?ref=badge)
 [![CI](https://github.com/rxslice/pkgguard-API/actions/workflows/ci.yml/badge.svg)](https://github.com/rxslice/pkgguard-API/actions/workflows/ci.yml)
 [![False positives](https://img.shields.io/badge/false%20positives-1.0%25-brightgreen.svg)](#how-accurate-is-pkgguard)
 
